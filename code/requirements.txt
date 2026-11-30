@@ -1,0 +1,31 @@
+# Web Framework & Networking
+Flask>=3.0.0
+requests>=2.31.0
+
+# GUI & Windows Integration
+PyQt6>=6.6.0
+pywin32>=306
+
+# Speech & Audio
+openai-whisper>=20231117
+sounddevice>=0.4.6
+soundfile>=0.12.1
+scipy>=1.11.0
+torchaudio>=2.1.0
+torch>=2.1.0
+pyaudio>=0.2.14
+
+# Text-to-Speech (Chatterbox)
+# Note: Install via pip or clone repository as needed
+chatterbox-tts>=0.1.0
+
+# Memory, Vector Database & Embeddings
+chromadb>=0.4.22
+sentence-transformers>=2.2.2
+
+# LLM Providers
+ollama>=0.1.7
+google-generativeai>=0.3.2
+
+# Utilities
+numpy>=1.24.0
