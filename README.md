@@ -8,28 +8,37 @@
 
 ```mermaid
 flowchart TD
-    User([User Voice / Mic]) --> STT[Whisper STT (CPU)]
-    STT --> Pipeline[Flask Server (main.py)]
-    
-    subgraph Brain Engine
-        Pipeline --> Memory[ChromaDB Memory Vector Store]
-        Pipeline --> LLM[Ollama Llama 3.1:8b (CPU)]
-        Pipeline --> Emotion[Emotion Tagger & Intensity]
+    User(["User Voice / Mic"]) --> STT["Whisper STT (CPU)"]
+    STT --> Pipeline["Flask Server (main.py)"]
+
+    subgraph BrainEngine["Brain Engine"]
+        Memory["ChromaDB Memory Vector Store"]
+        LLM["Ollama Llama 3.1:8b (CPU)"]
+        Emotion["Emotion Tagger & Intensity"]
     end
-    
-    Pipeline --> TTS[Chatterbox TTS (Voice Synthesis)]
-    TTS --> AudioOut[output_audio.wav + Speakers]
-    
-    subgraph Unreal Engine 5 & ACE
-        AudioOut --> ACE[NVIDIA Audio2Face / Claire Plugin]
-        Pipeline -.->|Polls /ue5/emotion| UE5[UE5 MetaHuman Blueprint]
+
+    Pipeline --> Memory
+    Pipeline --> LLM
+    Pipeline --> Emotion
+
+    Pipeline --> TTS["Chatterbox TTS (Voice Synthesis)"]
+    TTS --> AudioOut["output_audio.wav + Speakers"]
+
+    subgraph UnrealEngine["Unreal Engine 5 & ACE"]
+        ACE["NVIDIA Audio2Face / Claire Plugin"]
+        UE5["UE5 MetaHuman Blueprint"]
         ACE --> UE5
     end
-    
-    subgraph Desktop App UI
-        Desktop[PyQt6 Desktop App (app.py)] -->|Embeds & Reparents| UE5
-        Desktop -.->|Polls status & transcripts| Pipeline
+
+    AudioOut --> ACE
+    Pipeline -.->|"Polls /ue5/emotion"| UE5
+
+    subgraph DesktopApp["Desktop App UI"]
+        Desktop["PyQt6 Desktop App (app.py)"]
     end
+
+    Desktop -->|"Embeds & Reparents"| UE5
+    Desktop -.->|"Polls status & transcripts"| Pipeline
 ```
 
 ### Core Components
